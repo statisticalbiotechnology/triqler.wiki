@@ -16,7 +16,7 @@ We recommended setting the FDR threshold to 100% for best performance, though it
 Triqler contains functionality to convert Quandenser output files into Triqler input files:
 
 ```
-python -m triqler.convert.maxquant --file_list_file <file_list> --psm_files <percolator_target_psms_file>,<percolator_decoy_psms_file> <quandenser_feature_group_file>
+python -m triqler.convert.quandenser --file_list_file <file_list> --psm_files <percolator_target_psms_file>,<percolator_decoy_psms_file> <quandenser_feature_group_file>
 ```
 
 * `<file_list>` is a simple text file with spectrum file names in first column and condition in second column.
