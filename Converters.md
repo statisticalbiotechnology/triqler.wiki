@@ -1,0 +1,22 @@
+### MaxQuant
+
+Triqler contains functionality to convert MaxQuant output files into Triqler input files:
+
+```
+python -m triqler.convert.maxquant --file_list_file <file_list> <mq_evidence_file>
+```
+
+* `<file_list>` is a simple text file with spectrum file names in first column and condition in second column.
+* `<mq_evidence_file>` is the file called `evidence.txt` present in the `combined/txt` folder of the MaxQuant results.
+
+### Quandenser
+
+Triqler contains functionality to convert Quandenser output files into Triqler input files:
+
+```
+python -m triqler.convert.maxquant --file_list_file <file_list> --psm_files <percolator_target_psms_file>,<percolator_decoy_psms_file> <quandenser_feature_group_file>
+```
+
+* `<file_list>` is a simple text file with spectrum file names in first column and condition in second column.
+* `<percolator_target/decoy_psms_file>` are the target/decoy PSM output files from Percolator. Both output files from stand-alone Percolator as well as from `crux percolator` are supported.
+* `<quandenser_feature_group_file>` is the file called `Quandenser.feature_groups.tsv` in the Quandenser results folder.
