@@ -9,6 +9,8 @@ python -m triqler.convert.maxquant --file_list_file <file_list> <mq_evidence_fil
 * `<file_list>` is a simple text file with spectrum file names in first column and condition in second column.
 * `<mq_evidence_file>` is the file called `evidence.txt` present in the `combined/txt` folder of the MaxQuant results.
 
+We recommended setting the FDR threshold to 100% for best performance, though it usually also works with the default thresholds of 1% FDR.
+
 ### Quandenser
 
 Triqler contains functionality to convert Quandenser output files into Triqler input files:
