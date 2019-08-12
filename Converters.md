@@ -1,6 +1,6 @@
 ### MaxQuant
 
-Triqler contains functionality to convert MaxQuant output files into Triqler input files:
+Triqler contains functionality to convert [MaxQuant](https://www.biochem.mpg.de/5111795/maxquant) output files into Triqler input files:
 
 ```
 python -m triqler.convert.maxquant --file_list_file <file_list> <mq_evidence_file>
@@ -17,9 +17,11 @@ Also note that MaxQuant uses the decoy prefix `REV__` by default, so remember to
 triqler --decoy_pattern REV__ triqler_input.tsv
 ```
 
+Currently, we have only tested this with matches-between-runs (MBR) turned off, as we still need to incorporate the error estimates from MaxQuant's MBR step, similar to what we have done with Quandenser (see below).
+
 ### Quandenser
 
-Triqler contains functionality to convert Quandenser output files into Triqler input files:
+Triqler contains functionality to convert [Quandenser](https://github.com/statisticalbiotechnology/quandenser) output files into Triqler input files:
 
 ```
 python -m triqler.convert.quandenser --file_list_file <file_list> --psm_files <percolator_target_psms_file>,<percolator_decoy_psms_file> <quandenser_feature_group_file>
