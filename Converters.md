@@ -6,7 +6,7 @@ Triqler contains functionality to convert [MaxQuant](https://www.biochem.mpg.de/
 python -m triqler.convert.maxquant --file_list_file <file_list> <mq_evidence_file>
 ```
 
-* `<file_list>` is a simple text file with spectrum file names in first column and condition in second column.
+* `<file_list>` is a simple tab separated text file with spectrum file names in the first column and condition in the second column. The spectrum file names should be the same as in the "Raw file" column name in `evidence.txt` without the preceding path.
 * `<mq_evidence_file>` is the file called `evidence.txt` present in the `combined/txt` folder of the MaxQuant results.
 
 To obtain sufficient decoys, we recommended setting all FDR thresholds (PSM, peptide **and** protein-level) to 100% for best performance, though it usually also works with the default thresholds of 1% FDR.
