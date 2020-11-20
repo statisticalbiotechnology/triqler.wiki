@@ -16,7 +16,7 @@ Predictions might not be optimal if you used the default 1% FDR cut-offs in your
 
 Match-between-runs in MaxLFQ unfortunately does not give error estimates for the matching, which has been shown to be error-prone. However, on several engineered datasets we have tested, the match-between-runs identifications did not result in more false positive.
 
-**Can Triqler handle fractionated data?
+**Can Triqler handle fractionated data?**
 
 Support for fractionated data is very rudimentary by simply giving all fractions of the same sample the same name in the `run` column. Triqler will then only use the best scoring PSM across all fractions. We are open to suggestions for a better scheme for handling fractionated data.
 
