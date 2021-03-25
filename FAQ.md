@@ -14,10 +14,18 @@ Unfortunately, you cannot run Triqler directly on a RAW or mzML file, or any oth
 
 Predictions might not be optimal if you used the default 1% FDR cut-offs in your MaxQuant/Andromeda search, since Triqler relies on decoys to estimate identification error rates. We recommend using a 10% or even 100% FDR on all levels (PSM, peptide and protein), but as a first test it should work with 1% FDR as well.
 
-Match-between-runs in MaxLFQ unfortunately does not give error estimates for the matching, which has been shown to be error-prone. However, on several engineered datasets we have tested, the match-between-runs identifications did not result in more false positive.
+Match-between-runs in MaxLFQ unfortunately does not give error estimates for the matching, which has been shown to be error-prone. However, on several engineered datasets we have tested, the match-between-runs identifications did not result in more false positives.
 
 **Can Triqler handle fractionated data?**
 
 Support for fractionated data is very rudimentary by simply giving all fractions of the same sample the same name in the `run` column. Triqler will then only use the best scoring PSM across all fractions. We are open to suggestions for a better scheme for handling fractionated data.
 
 As part of the Triqler converters, the fractions can be specified as part of the `--file_list_file` file input (see figure 2 in the [Triqler manual](https://www.biorxiv.org/content/10.1101/2020.09.24.311605v1.full.pdf)), which will do the retention time based normalization per fraction and automatically does the grouping by sample as mentioned above.
+
+**What is the recommended setting for `min_samples`? (default = 2)**
+
+We recommend setting this to `total number of samples / 3`. If you set a very low number for `min_samples`, you could observe more false positives than the reported q-value but this underestimation is usually not dramatic, e.g. 10% observed FDR at 5% reported FDR. We tested this for a human-yeast mixture in the [Quandenser paper](https://www.nature.com/articles/s41467-020-17037-3), see Supplementary Table 2. Note that we used max-missing instead of `min_samples` in that table, so the first row would be `min_samples = 11-8 = 3`.
+
+**What is the recommended setting for `fold_change_eval`? (default = 1.0)**
+
+The latest version of Triqler reports the minimum advisable `fold_change_eval`, which is estimated from the data. Typically, this will be somewhere between 0.5 and 1.0. Setting a low `fold_change_eval` increases the chance for more false positives than the reported FDR, but as long as you stay above the recommended value by Triqler we do not expect major problems. We tested this for several spike-in datasets in the [Triqler for MaxQuant paper](https://pubs.acs.org/doi/full/10.1021/acs.jproteome.0c00902), see Figure 1 and Supplementary Figure 1.
