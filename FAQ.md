@@ -29,3 +29,10 @@ We recommend setting this to `total number of samples / 3`. If you set a very lo
 **What is the recommended setting for `fold_change_eval`? (default = 1.0)**
 
 The latest version of Triqler reports the minimum advisable `fold_change_eval`, which is estimated from the data. Typically, this will be somewhere between 0.5 and 1.0. Setting a low `fold_change_eval` increases the chance for more false positives than the reported FDR, but as long as you stay above the recommended value by Triqler we do not expect major problems. We tested this for several spike-in datasets in the [Triqler for MaxQuant paper](https://pubs.acs.org/doi/full/10.1021/acs.jproteome.0c00902), see Figure 1 and Supplementary Figure 1.
+
+**What are the `<input_file>.pqr.tsv` and `<input_file>.sqr.tsv` files and why are the sample columns repeated three times in them?**
+
+The `<input_file>.pqr.tsv` summarizes the results across all samples on peptide level and the `<input_file>.sqr.tsv` on spectrum level. The three appearances of the sample columns represent:
+- 1st set: the match-between-run PEPs, these are all 0 unless you use Quandenser.
+- 2nd set: the abundances/intensities, after division by a power of 10 to increase readability (not log transformed!)
+- 3rd set: the identification PEPs, calculated from the search engine scores, reported on PSM level.
