@@ -30,3 +30,13 @@ python -m triqler.convert.quandenser --file_list_file <file_list> --psm_files <p
 * `<file_list>` is a simple text file with spectrum file names in first column and condition in second column.
 * `<percolator_target/decoy_psms_file>` are the target/decoy PSM output files from Percolator. Both output files from stand-alone Percolator as well as from `crux percolator` are supported.
 * `<quandenser_feature_group_file>` is the file called `Quandenser.feature_groups.tsv` in the Quandenser results folder.
+
+### DIA-NN
+
+Triqler contains functionality to convert [DIA-NN](https://github.com/vdemichev/DiaNN) output files into Triqler input files:
+
+```
+python -m triqler.convert.diann <diann_output_file>
+```
+
+* `<diann_output_file>` is a DIA-NN output file.
