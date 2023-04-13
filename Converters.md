@@ -36,7 +36,8 @@ python -m triqler.convert.quandenser --file_list_file <file_list> --psm_files <p
 Triqler contains functionality to convert [DIA-NN](https://github.com/vdemichev/DiaNN) output files into Triqler input files:
 
 ```
-python -m triqler.convert.diann <diann_output_file>
+python -m triqler.convert.diann --file_list_file <file_list> <diann_output_file>
 ```
 
 * `<diann_output_file>` is a DIA-NN output file.
+* `<file_list>` is a simple tab separated file with spectrum file names in first column and condition in second column.
